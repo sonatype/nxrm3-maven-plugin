@@ -22,9 +22,6 @@ import org.apache.maven.settings.Settings;
 /**
  * Maven session and settings helpers used by the staging MOJOs.
  *
- * Internalized from {@code org.sonatype.nexus.maven:nexus-common} (archived {@code sonatype/nexus-maven-plugins}
- * project), keeping only the behaviour this plugin relies on.
- *
  * @since 1.0.14
  */
 final class MavenUtils
