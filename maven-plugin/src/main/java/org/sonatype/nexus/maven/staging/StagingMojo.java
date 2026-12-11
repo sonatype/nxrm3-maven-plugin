@@ -22,8 +22,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Properties;
 
-import org.sonatype.maven.mojo.execution.MojoExecution;
-import org.sonatype.maven.mojo.settings.MavenSettings;
 import org.sonatype.nexus.api.common.Authentication;
 import org.sonatype.nexus.api.common.ServerConfig;
 import org.sonatype.nexus.api.repository.v3.RepositoryManagerV3Client;
@@ -89,7 +87,7 @@ public abstract class StagingMojo
   private Nxrm3ClientFactory clientFactory = new Nxrm3ClientFactory();
 
   protected ServerConfig getServerConfiguration(final MavenSession mavenSession) {
-    final Server server = MavenSettings.selectServer(mavenSession.getSettings(), serverId);
+    final Server server = MavenUtils.selectServer(mavenSession.getSettings(), serverId);
     if (server != null) {
       SettingsDecryptionResult result = settingsDecrypter.decrypt(new DefaultSettingsDecryptionRequest(server));
 
@@ -166,7 +164,7 @@ public abstract class StagingMojo
    * Returns the first project in reactor that has this plugin defined.
    */
   protected MavenProject getFirstProjectWithThisPluginDefined() {
-    return MojoExecution.getFirstProjectWithMojoInExecution(mavenSession, pluginGroupId, pluginArtifactId, null);
+    return MavenUtils.getFirstProjectWithPlugin(mavenSession, pluginGroupId, pluginArtifactId);
   }
 
   /**
