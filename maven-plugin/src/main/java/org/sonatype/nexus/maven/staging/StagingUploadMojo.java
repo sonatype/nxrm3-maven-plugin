@@ -53,7 +53,7 @@ import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.artifact.ProjectArtifactMetadata;
 
-import static com.google.common.base.Preconditions.checkNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Goal to tag and upload artifacts to NXRM 3 from a previously deferred deploy (locally staged).
@@ -371,8 +371,8 @@ public class StagingUploadMojo
     private final String extension;
 
     public FakeArtifactHandler(final String type, final String extension) {
-      super(checkNotNull(type));
-      this.extension = checkNotNull(extension);
+      super(requireNonNull(type));
+      this.extension = requireNonNull(extension);
     }
 
     @Override
