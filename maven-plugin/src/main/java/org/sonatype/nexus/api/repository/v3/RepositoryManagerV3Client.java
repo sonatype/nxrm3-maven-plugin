@@ -29,13 +29,13 @@ public interface RepositoryManagerV3Client
    * Gets the version of the NXRM3 server
    *
    * @return a {@link NxrmVersion} for the server
-   * @throws RepositoryManagerException if the request fails; possible causes: unauthorized (401), unauthenticated (403)
+   * @throws RepositoryManagerException if the request fails; possible causes: unauthenticated (401), unauthorized (403)
    * @since 3.4
    */
   NxrmVersion getVersion() throws RepositoryManagerException;
 
   /**
-   * @return a list of {@link Repository} objects mapped from the congfigured repositories on the target Nexus
+   * @return a list of {@link Repository} objects mapped from the configured repositories on the target Nexus
    *         Repository Manager server
    * @throws RepositoryManagerException when request fails
    */
@@ -125,7 +125,7 @@ public interface RepositoryManagerV3Client
    * @param destination the target repository of the move
    * @param tagName the tag name used to locate target components
    * @return a list of moved components
-   * @throws RepositoryManagerException if the move fails; possible causes: unauthorized (401), unauthenticated (403),
+   * @throws RepositoryManagerException if the move fails; possible causes: unauthenticated (401), unauthorized (403),
    *           no components found (404)
    */
   List<ComponentInfo> move(String destination, String tagName) throws RepositoryManagerException;
@@ -136,7 +136,7 @@ public interface RepositoryManagerV3Client
    * @param destination the target repository of the move
    * @param searchParameters criteria used to locate components in NXRM3 (must contain at least one parameter)
    * @return a list of moved components
-   * @throws RepositoryManagerException if the move fails; possible causes: unauthorized (401), unauthenticated (403),
+   * @throws RepositoryManagerException if the move fails; possible causes: unauthenticated (401), unauthorized (403),
    *           no components found (404)
    */
   List<ComponentInfo> move(String destination, Map<String, String> searchParameters) throws RepositoryManagerException;
@@ -146,7 +146,7 @@ public interface RepositoryManagerV3Client
    *
    * @param tagName the tag name used to locate target components
    * @return a list of deleted components
-   * @throws RepositoryManagerException if the delete fails; possible causes: unauthorized (401), unauthenticated (403),
+   * @throws RepositoryManagerException if the delete fails; possible causes: unauthenticated (401), unauthorized (403),
    *           no components found (404)
    */
   List<ComponentInfo> delete(String tagName) throws RepositoryManagerException;
@@ -156,7 +156,7 @@ public interface RepositoryManagerV3Client
    *
    * @param searchParameters criteria used to locate components in NXRM3 (must contain at least one parameter)
    * @return a list of deleted components
-   * @throws RepositoryManagerException if the delete fails; possible causes: unauthorized (401), unauthenticated (403),
+   * @throws RepositoryManagerException if the delete fails; possible causes: unauthenticated (401), unauthorized (403),
    *           no components found (404)
    */
   List<ComponentInfo> delete(Map<String, String> searchParameters) throws RepositoryManagerException;
