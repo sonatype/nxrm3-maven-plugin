@@ -59,7 +59,7 @@ public class ProxyConfig
    * @param host the host of the proxy
    * @param port the port of the proxy
    * @param authentication the authentication details
-   * @param noProxyHosts the host to exclude from proxy configuration
+   * @param noProxyHosts the hosts to exclude from proxy configuration
    *
    * @throws NullPointerException if <tt>location</tt> not provided.
    */
